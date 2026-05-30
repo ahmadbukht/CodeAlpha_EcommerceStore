@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopAlpha - Online Store</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <a href="/" class="logo"><i class="fas fa-shopping-bag"></i> ShopAlpha</a>
+        <nav class="nav">
+          <a href="/" class="active">Home</a>
+          <a href="/orders.html" id="orders-link" class="hidden">My Orders</a>
+        </nav>
+        <div class="header-actions">
+          <span id="user-display" class="hidden" style="color:var(--text-muted);font-size:0.88rem;font-weight:600"></span>
+          <a href="/cart.html" class="cart-btn"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cart-count">0</span></a>
+          <a href="/login.html" class="btn-auth" id="auth-btn">Login</a>
+          <button class="btn-auth hidden" id="logout-btn" onclick="logout()">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Discover Amazing Products</h1>
+      <p>Shop the latest in electronics, fashion, books, and sports gear</p>
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Search products...">
+        <button onclick="searchProducts()"><i class="fas fa-search"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="filters">
+      <div class="categories" id="categories">
+        <button class="category-btn active" onclick="filterCategory('All')">All</button>
+      </div>
+      <div class="sort-filter">
+        <select id="sort-select" onchange="sortProducts()">
+          <option value="">Sort By</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+    <div class="products-grid" id="products-grid">
+      <div class="loading"><div class="spinner"></div><br>Loading products...</div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <footer class="footer">
+    <div class="container"><p>&copy; 2024 ShopAlpha &mdash; CodeAlpha Full Stack Internship Task 1</p></div>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>

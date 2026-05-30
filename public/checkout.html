@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - ShopAlpha</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <a href="/" class="logo"><i class="fas fa-shopping-bag"></i> ShopAlpha</a>
+        <div class="header-actions">
+          <a href="/cart.html" class="cart-btn"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cart-count">0</span></a>
+          <a href="/login.html" class="btn-auth" id="auth-btn">Login</a>
+          <button class="btn-auth hidden" id="logout-btn" onclick="logout()">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header"><h1><i class="fas fa-lock"></i> Checkout</h1></div>
+
+    <div id="checkout-form-section" class="checkout-layout">
+      <div class="checkout-form-card">
+        <h2><i class="fas fa-map-marker-alt"></i> Shipping Information</h2>
+        <div class="error-msg" id="error-msg"></div>
+        <form id="checkout-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+              <label for="zip">ZIP / Postal Code</label>
+              <input type="text" id="zip" placeholder="12345" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="address">Street Address</label>
+            <input type="text" id="address" placeholder="123 Main Street, Apt 4B" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="city">City</label>
+              <input type="text" id="city" placeholder="New York" required>
+            </div>
+            <div class="form-group">
+              <label for="country">Country</label>
+              <input type="text" id="country" placeholder="United States" required>
+            </div>
+          </div>
+          <hr style="border:none;border-top:2px solid var(--border);margin:20px 0">
+          <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:16px"><i class="fas fa-credit-card"></i> Payment (Demo)</h2>
+          <div class="form-group">
+            <label>Card Number</label>
+            <input type="text" placeholder="4242 4242 4242 4242" maxlength="19" value="4242 4242 4242 4242" readonly style="background:#f8fafc;cursor:not-allowed">
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Expiry</label><input type="text" placeholder="12/26" value="12/26" readonly style="background:#f8fafc;cursor:not-allowed"></div>
+            <div class="form-group"><label>CVV</label><input type="text" placeholder="123" value="123" readonly style="background:#f8fafc;cursor:not-allowed"></div>
+          </div>
+          <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:20px"><i class="fas fa-info-circle"></i> This is a demo store. No real payment is processed.</p>
+          <button type="submit" class="btn btn-primary btn-full" id="place-order-btn" style="font-size:1rem;padding:13px">
+            <i class="fas fa-lock"></i> Place Order
+          </button>
+        </form>
+      </div>
+      <div class="order-summary-card">
+        <h2><i class="fas fa-receipt"></i> Order Summary</h2>
+        <div id="order-items"><div class="loading"><div class="spinner" style="width:24px;height:24px;border-width:2px"></div></div></div>
+      </div>
+    </div>
+
+    <div id="success-section" class="hidden" style="text-align:center;padding:80px 20px">
+      <div style="font-size:5rem;margin-bottom:20px">🎉</div>
+      <h2 style="font-size:2rem;font-weight:800;margin-bottom:10px">Order Placed Successfully!</h2>
+      <p style="color:var(--text-muted);margin-bottom:8px">Your order <strong id="order-number"></strong> is being processed.</p>
+      <p style="color:var(--text-muted);margin-bottom:30px">You'll receive a confirmation soon.</p>
+      <a href="/orders.html" class="btn btn-primary" style="margin-right:12px"><i class="fas fa-receipt"></i> View Orders</a>
+      <a href="/" class="btn btn-outline"><i class="fas fa-shopping-bag"></i> Continue Shopping</a>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <footer class="footer">
+    <div class="container"><p>&copy; 2024 ShopAlpha &mdash; CodeAlpha Full Stack Internship Task 1</p></div>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

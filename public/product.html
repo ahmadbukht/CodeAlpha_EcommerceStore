@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product - ShopAlpha</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <a href="/" class="logo"><i class="fas fa-shopping-bag"></i> ShopAlpha</a>
+        <nav class="nav">
+          <a href="/">Home</a>
+          <a href="/orders.html" id="orders-link" class="hidden">My Orders</a>
+        </nav>
+        <div class="header-actions">
+          <span id="user-display" class="hidden" style="color:var(--text-muted);font-size:0.88rem;font-weight:600"></span>
+          <a href="/cart.html" class="cart-btn"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cart-count">0</span></a>
+          <a href="/login.html" class="btn-auth" id="auth-btn">Login</a>
+          <button class="btn-auth hidden" id="logout-btn" onclick="logout()">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="product-detail-container">
+      <div class="loading" style="padding:80px"><div class="spinner"></div><br>Loading product...</div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <footer class="footer">
+    <div class="container"><p>&copy; 2024 ShopAlpha &mdash; CodeAlpha Full Stack Internship Task 1</p></div>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script>
+    let productData = null;
+    let qty = 1;
+
+    async function loadProduct() {
+      const id = new URLSearchParams(location.search).get('id');
+      if (!id) { location.href = '/'; return; }
+
+      const res = await fetch(`/api/products/${id}`);
+      if (!res.ok) { location.href = '/'; return; }
+      productData = await res.json();
+      document.title = `${productData.name} - ShopAlpha`;
+
+      document.getElementById('product-detail-container').innerHTML = `
+        <a href="/" style="display:inline-flex;align-items:center;gap:6px;color:var(--text-muted);margin:24px 0 10px;font-size:0.9rem">
+          <i class="fas fa-arrow-left"></i> Back to Products
+        </a>
+        <div class="product-detail">
+          <div class="product-detail-img">
+            <img src="${productData.image_url}" alt="${productData.name}">
+          </div>
+          <div class="product-detail-info">
+            <span class="category-tag">${productData.category}</span>
+            <h1>${productData.name}</h1>
+            <div class="detail-price">${formatPrice(productData.price)}</div>
+            <p class="description">${productData.description}</p>
+            <div>
+              <span class="stock-badge ${productData.stock > 0 ? 'in-stock' : 'out-of-stock'}">
+                ${productData.stock > 0 ? `<i class="fas fa-check"></i> In Stock (${productData.stock} available)` : '<i class="fas fa-times"></i> Out of Stock'}
+              </span>
+            </div>
+            ${productData.stock > 0 ? `
+              <div>
+                <p style="font-weight:600;margin-bottom:10px;font-size:0.9rem">Quantity</p>
+                <div class="qty-control">
+                  <button class="qty-btn" onclick="changeQty(-1)">−</button>
+                  <span class="qty-display" id="qty-display">1</span>
+                  <button class="qty-btn" onclick="changeQty(1)">+</button>
+                </div>
+              </div>
+              <button class="btn btn-primary" style="font-size:1rem;padding:13px 28px" onclick="addToCart()">
+                <i class="fas fa-cart-plus"></i> Add to Cart
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function changeQty(delta) {
+      qty = Math.max(1, Math.min(productData.stock, qty + delta));
+      document.getElementById('qty-display').textContent = qty;
+    }
+
+    async function addToCart() {
+      if (!isLoggedIn()) { showToast('Please login to add items to cart', 'error'); setTimeout(() => location.href = '/login.html', 1500); return; }
+      const res = await authFetch('/api/cart', { method: 'POST', body: JSON.stringify({ product_id: productData.id, quantity: qty }) });
+      const data = await res.json();
+      if (res.ok) { showToast('Added to cart!', 'success'); updateCartCount(); }
+      else showToast(data.error || 'Failed to add', 'error');
+    }
+
+    document.addEventListener('DOMContentLoaded', loadProduct);
+  </script>
+</body>
+</html>
